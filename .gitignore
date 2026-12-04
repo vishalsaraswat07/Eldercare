@@ -1,0 +1,28 @@
+# Build outputs
+app/build/
+build/
+*.apk
+*.aab
+*.ipa
+
+# Logs and scratch files
+*.log
+*.bak
+
+# Dart / Flutter
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
