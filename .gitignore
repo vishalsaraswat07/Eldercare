@@ -22,6 +22,10 @@ build/
 .vscode/
 *.iml
 
+# Local machine paths
+local.properties
+app/android/local.properties
+
 # OS
 .DS_Store
 Thumbs.db
