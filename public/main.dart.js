@@ -27120,7 +27120,7 @@ k=B.c.Y(p)
 j=m?(a2.hF()-0.5)*0.5:0.02
 i=m?(a2.hF()-0.5)*0.5:-0.01
 s=7
-return A.n(a3.Aq(new A.eq(null,l,k,o,j,i,1,null,null,null,m?"normal_movement":"stationary","good")),$async$ty)
+return A.n(a3.Aq(new A.eq(null,l,null,null,j,i,1,null,null,null,m?"normal_movement":"stationary","good")),$async$ty)
 case 7:case 5:--n
 s=4
 break
@@ -42729,7 +42729,7 @@ k=h.z
 j=q?(s.hF()-0.5)*12:0.4
 i=q?(s.hF()-0.5)*12:-0.3
 s=q?(s.hF()-0.5)*12:0.1
-h.c.C(0,A.aFK(l,o,n,m,null,!1,j,i,s,r,!0,!0,p,!0,"1.1",new A.bp(Date.now(),0,!1),!0,"good",k,!0))},
+h.c.C(0,A.aFK(l,o,n,m,null,!1,j,i,s,null,!0,!1,p,!1,"1.1",new A.bp(Date.now(),0,!1),!0,"good",null,!0))},
 DP(){this.d.C(0,new A.pf("ELDERCARE_ONE",!0,!0,"1.0.0","1.1",new A.bp(Date.now(),0,!1),B.f.c7(new A.bp(Date.now(),0,!1).e_(this.x).a,1000),!1,0,2.4,3.1,!1))}}
 A.a3m.prototype={
 $1(a){return this.a.Nj()},
