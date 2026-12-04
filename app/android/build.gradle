@@ -1,0 +1,52 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Some federated Flutter plugins (for example flutter_blue_plus_android) read
+// `flutter.compileSdkVersion` from their own Android library project. Flutter
+// only injects that extension into the app module, so expose the same values
+// to every other project before its build script is evaluated.
+gradle.beforeProject { project ->
+    if (project != rootProject && project.name != 'app') {
+        project.ext.flutter = [
+            compileSdkVersion: 34,
+            minSdkVersion    : 23,
+            targetSdkVersion : 34,
+            ndkVersion       : "26.1.10909125",
+            versionCode      : 1,
+            versionName      : "1.0.0",
+        ]
+    }
+}
+
+// Belt-and-braces: if a plugin still ended up with a null compileSdk, force a
+// valid value once its build script has run.
+subprojects { project ->
+    project.afterEvaluate {
+        def androidExt = project.extensions.findByName('android')
+        if (androidExt != null && androidExt.hasProperty('compileSdkVersion')) {
+            try {
+                if (androidExt.compileSdkVersion == null) {
+                    androidExt.compileSdkVersion = 34
+                }
+            } catch (ignored) {
+                // Property is read-only for this AGP version; nothing to do.
+            }
+        }
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
