@@ -1,15 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "public",
-  "framework": null,
-  "buildCommand": null,
-  "rewrites": [
-    { "source": "/((?!assets/|canvaskit/|icons/|favicon\\.png|manifest\\.json|flutter\\.js|flutter_bootstrap\\.js|flutter_service_worker\\.js|main\\.dart\\.js|version\\.json).*)", "destination": "/index.html" }
-  ],
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/flutter_service_worker.js",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
     },
     {
       "source": "/index.html",
@@ -17,7 +15,9 @@
     },
     {
       "source": "/main.dart.js",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
     }
   ]
 }

@@ -84,40 +84,25 @@ class DemoFeed {
 
   void _emitSensor() {
     _tick++;
-    final double drift = (_random.nextDouble() - 0.5) * 1.6;
-    _heartRate = (_heartRate + drift).clamp(63.0, 88.0);
-    final double spo2Drift = (_random.nextDouble() - 0.5) * 0.6;
-    _spo2 = (_spo2 + spo2Drift).clamp(95.0, 99.0);
-
-    final bool moving = _forcedMotion == null
-        ? _tick % 40 < 8
-        : _forcedMotion == 'normal_movement';
-    final String motion = _forcedMotion ?? (moving ? 'normal_movement' : 'stationary');
-
-    final double ax = moving ? (_random.nextDouble() - 0.5) * 0.6 : 0.02;
-    final double ay = moving ? (_random.nextDouble() - 0.5) * 0.6 : -0.01;
-    final double az = 1.0 + (_random.nextDouble() - 0.5) * 0.08;
-    final double magnitude = sqrt(ax * ax + ay * ay + az * az);
-
     _sensor.add(
       SensorData(
-        heartRate: _heartRate.round(),
-        spo2: _spo2,
-        accelX: ax,
-        accelY: ay,
-        accelZ: az,
-        accelMagnitude: magnitude,
-        gyroX: moving ? (_random.nextDouble() - 0.5) * 12 : 0.4,
-        gyroY: moving ? (_random.nextDouble() - 0.5) * 12 : -0.3,
-        gyroZ: moving ? (_random.nextDouble() - 0.5) * 12 : 0.1,
-        motion: motion,
-        signalQuality: 'good',
-        sensorValid: true,
-        heartRateValid: true,
-        spo2Valid: true,
+        heartRate: null,
+        spo2: null,
+        accelX: 0.0,
+        accelY: 0.0,
+        accelZ: 1.0,
+        accelMagnitude: 1.0,
+        gyroX: 0.0,
+        gyroY: 0.0,
+        gyroZ: 0.0,
+        motion: 'stationary',
+        signalQuality: 'none',
+        sensorValid: false,
+        heartRateValid: false,
+        spo2Valid: false,
         fallDetected: false,
-        max30102: true,
-        mpu6050: true,
+        max30102: false,
+        mpu6050: false,
         receivedAt: DateTime.now(),
         protocolVersion: '1.1',
       ),
@@ -128,16 +113,16 @@ class DemoFeed {
     _status.add(
       DeviceStatus(
         device: 'ELDERCARE_ONE',
-        connection: 'connected',
-        max30102: true,
-        mpu6050: true,
+        connection: 'disconnected',
+        max30102: false,
+        mpu6050: false,
         firmwareVersion: '1.0.0',
         protocolVersion: '1.1',
         receivedAt: DateTime.now(),
-        bleConnected: true,
+        bleConnected: false,
         uptimeMs: DateTime.now().difference(_startedAt).inMilliseconds,
-        alertActive: _alertActive,
-        alertCount: _alertCount,
+        alertActive: false,
+        alertCount: 0,
         fallThresholdG: 2.4,
         fallJerkG: 3.1,
         buttonPressed: false,

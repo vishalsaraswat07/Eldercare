@@ -11,8 +11,8 @@ class PhoneFrame extends StatelessWidget {
 
   final Widget child;
 
-  static const double _phoneWidth = 400;
-  static const double _phoneHeight = 850;
+  static const double _phoneWidth = 390;
+  static const double _phoneHeight = 844;
 
   @override
   Widget build(BuildContext context) {
